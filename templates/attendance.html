@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Attendance Recording{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ACTIVITY 02</p><h1>Attendance Recording System</h1><p>Save a student's attendance status for a selected date.</p></div>
+<section class="panel">
+<h2>Record attendance</h2>
+<form method="post" class="form-grid three">
+  <label>Student<select name="student_id" required><option value="">Choose a student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }}</option>{% endfor %}</select></label>
+  <label>Date<input type="date" name="attendance_date" value="{{ today }}" required></label>
+  <label>Status<select name="status" required><option value="">Choose status</option><option>Present</option><option>Absent</option></select></label>
+  <button type="submit">Save attendance</button>
+</form>
+</section>
+<section class="panel">
+<h2>Filter attendance</h2>
+<form method="get" class="form-grid three">
+  <label>Student<select name="student_id"><option value="">All students</option>{% for s in students %}<option value="{{ s.id }}" {% if selected_student == s.id %}selected{% endif %}>{{ s.full_name }}</option>{% endfor %}</select></label>
+  <label>Date<input type="date" name="attendance_date" value="{{ selected_date }}"></label>
+  <div class="filter-actions"><button type="submit">Apply filter</button><a class="button secondary" href="{{ url_for('attendance') }}">Clear</a></div>
+</form>
+</section>
+<section class="panel"><h2>Attendance records <span class="muted">({{ records|length }})</span></h2>
+{% if records %}<div class="table-wrap"><table><thead><tr><th>#</th><th>Student</th><th>Date</th><th>Status</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ loop.index }}</td><td>{{ r.full_name }}</td><td>{{ r.attendance_date }}</td><td><span class="status {{ r.status|lower }}">{{ r.status }}</span></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No matching attendance records. Add a record above to begin.</p>{% endif %}
+</section>
+{% endblock %}

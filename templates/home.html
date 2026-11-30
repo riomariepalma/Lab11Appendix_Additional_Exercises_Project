@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Appendix E{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">APPENDIX E</p>
+  <h1>Additional Exercises</h1>
+  <p>A working demonstration of the three database and Flask activities.</p>
+</section>
+<div class="stats">
+  <div class="stat"><strong>{{ student_total }}</strong><span>Students</span></div>
+  <div class="stat"><strong>{{ course_total }}</strong><span>Courses</span></div>
+  <div class="stat"><strong>{{ enrollment_total }}</strong><span>Enrollments</span></div>
+  <div class="stat"><strong>{{ attendance_total }}</strong><span>Attendance records</span></div>
+</div>
+<div class="cards">
+  <a class="card" href="{{ url_for('enrollments') }}"><span class="number">01</span><h2>Course Enrollment Tracker</h2><p>Register students in courses and prevent duplicate enrollments.</p><b>Open activity →</b></a>
+  <a class="card" href="{{ url_for('attendance') }}"><span class="number">02</span><h2>Attendance Recording System</h2><p>Record attendance by date and filter saved records.</p><b>Open activity →</b></a>
+  <a class="card" href="{{ url_for('profile') }}"><span class="number">03</span><h2>Profile Management</h2><p>Update a display name and upload a profile picture.</p><b>Open activity →</b></a>
+</div>
+{% endblock %}

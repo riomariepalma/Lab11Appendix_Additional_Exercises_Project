@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Course Enrollment{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ACTIVITY 01</p><h1>Course Enrollment Tracker</h1><p>Enroll students in courses using a many-to-many relationship.</p></div>
+<section class="panel">
+  <h2>Add enrollment</h2>
+  <form method="post" class="form-grid">
+    <label>Student
+      <select name="student_id" required>
+        <option value="">Choose a student</option>
+        {% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.course }}, Year {{ s.year_level }})</option>{% endfor %}
+      </select>
+    </label>
+    <label>Course
+      <select name="course_id" required>
+        <option value="">Choose a course</option>
+        {% for c in courses %}<option value="{{ c.id }}">{{ c.course_code }} — {{ c.course_name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Add enrollment</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Enrollment records <span class="muted">({{ records|length }})</span></h2>
+  {% if records %}
+  <div class="table-wrap"><table><thead><tr><th>#</th><th>Student</th><th>Course</th><th>Enrolled on</th></tr></thead><tbody>
+  {% for r in records %}<tr><td>{{ loop.index }}</td><td>{{ r.full_name }}</td><td>{{ r.course_code }} — {{ r.course_name }}</td><td>{{ r.enrolled_on }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">No enrollments yet.</p>{% endif %}
+</section>
+<section class="panel">
+  <h2>Courses</h2>
+  <div class="course-list">{% for c in courses %}<div><div><b>{{ c.course_code }}</b><span>{{ c.course_name }}</span></div><a href="{{ url_for('course_students', course_id=c.id) }}">View students →</a></div>{% endfor %}</div>
+</section>
+{% endblock %}
